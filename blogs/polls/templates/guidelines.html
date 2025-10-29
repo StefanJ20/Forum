@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Backend Forums Guidelines</title>
+    <style>
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("{% static 'images/binarystructure.png' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            filter: blur(5px);
+            opacity: 0.5;
+            z-index: -1;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        section {
+            margin-bottom: 30px;
+        }
+        .note {
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header style="justify-content: center; text-align: center;">
+            <nav>
+                <a href="/">🏠 Home</a>
+                <a href="/about" class="active">About</a>
+            </nav>
+    </header>
+    <h1>📝 Backend Forums Guidelines</h1>
+    <p>Welcome to the Backend Forums! To maintain a helpful, respectful, and engaging space for everyone, please follow these community guidelines. By participating, you agree to these rules:</p>
+
+    <section>
+        <h2>📌 General Rules</h2>
+        <ul>
+            <li><strong>Be Respectful</strong><br>Treat others with kindness. No harassment, hate speech, personal attacks, or discrimination of any kind.</li>
+            <li><strong>Stay On Topic</strong><br>Keep discussions relevant to the blog post or forum category. Off-topic content may be moved or removed.</li>
+            <li><strong>No Spam or Self-Promotion</strong><br>Do not post spam, advertisements, or excessive self-promotion. You may share your own content only when relevant and constructive.</li>
+            <li><strong>Use Descriptive Titles</strong><br>Help others understand your post by using clear and descriptive titles.</li>
+            <li><strong>No Duplicate Posts</strong><br>Search before posting. If your topic already exists, contribute there instead of creating a duplicate.</li>
+            <li><strong>Post in the Correct Category</strong><br>Make sure you’re posting in the appropriate section of the forum.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🛑 Prohibited Content</h2>
+        <ul>
+            <li>Hate speech, threats, or violent language</li>
+            <li>NSFW, graphic, or inappropriate media</li>
+            <li>Piracy, illegal content, or discussions promoting them</li>
+            <li>Trolling, flame wars, or baiting</li>
+            <li>Impersonation of other users or moderators</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>✅ Best Practices</h2>
+        <ul>
+            <li>Use proper grammar and formatting for clarity</li>
+            <li>Cite your sources when sharing facts or data</li>
+            <li>Be open to different perspectives</li>
+            <li>Use the "Report" feature to flag inappropriate content</li>
+            <li>If you made a mistake, edit your post or politely clarify</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🛠 Moderator Actions</h2>
+        <p>Moderators may:</p>
+        <ul>
+            <li>Edit or delete posts that break rules</li>
+            <li>Move or merge topics for clarity</li>
+            <li>Warn or temporarily suspend users</li>
+            <li>Ban repeat or serious offenders</li>
+        </ul>
+        <p>All moderation decisions are final. If you disagree, you may respectfully reach out via the contact form.</p>
+    </section>
+
+    <section>
+        <h2>🚨 Reporting Issues</h2>
+        <p>If you see something that violates these rules, please use the <strong>Report</strong> button or contact a moderator. Community safety is everyone's responsibility.</p>
+    </section>
+
+</body>
+</html>

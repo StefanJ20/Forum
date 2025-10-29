@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="">
+<style>
+    
+    body {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+        background-color: rgb(104, 104, 104);
+        position: relative;
+        opacity: 1;
+    }
+
+    body::before {
+        border: solid wheat 4px;
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("{% static 'images/binarystructure.png'%}");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+        filter: blur(5px);
+        z-index: -1;
+        
+    }
+
+    #formContainer {
+        margin: 0 auto;
+        background-color: rgb(227, 227, 227);
+        width: 50%;
+        padding: 20px;
+        border: solid black 2px;
+    }
+
+        .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown > button {
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      border: 1px solid #ccc;
+      min-width: 200px;
+      z-index: 1000;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu li {
+      position: relative;
+      padding: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu li:hover {
+      background-color: #f0f0f0;
+    }
+
+    .dropdown-menu li .submenu {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 100%;
+      background-color: white;
+      border: 1px solid #ccc;
+      min-width: 180px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .dropdown-menu li:hover .submenu {
+      display: block;
+    }
+
+    .arrow::after {
+      content: "▶";
+      float: right;
+    }
+
+
+</style>
+</head>
+<body>
+    <div id="formContainer" style="position: relative; justify-content: center; text-align: center; border: solid black 4px; width: 35%; height: auto; box-shadow: 0 0 10px rgba(0, 0, 0, 0.9); margin: auto; padding: 20px; display: flex; flex-direction: column; align-items: center; background-color: rgb(244, 242, 242); top: 100px; ">
+        <h1>Create a New Post</h1>
+        <form method="POST" id="postForm" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="title">Title:</label><br>
+            <input type="text" id="title" name="title" required maxlength="100">
+            <p id="imageLabel" style="position: relative; top: 74px; left: 120px;">Select Image: (Optional)</p>
+            <div class="imageSubmission" style="position: relative; left: 325px; top: 75px; color: lightgray; border: solid lightgray 2px; width: 75px; height: 35px; background-color: #e8e4e4; justify-content: center; text-align: center;">
+                <label for="image" style="position: relative; font-size: 40px; bottom: 8px;">+</label><br>
+                <input type="file" id="image" name="image" accept="image/*" style="margin-bottom: 10px; display: none;"><br>
+            </div>
+            <label style="position: relative; right: 100px;" id="category-text">Select Category:</label><br>
+            <input type="hidden" id="categoryInput" name="categoryInput" value="">
+            <div class="dropdown" style="position: relative; right: 100px;">
+                <br>
+                <button type="button" id="CategoricalButton">Select Category</button>
+                <ul class="dropdown-menu">
+                    <li class="arrow">Languages
+                        <ul class="submenu">
+                            <li><a href="#">Python</a></li>
+                            <li><a href="#">Node.js</a></li>
+                            <li><a href="#">Go</a></li>
+                        </ul>
+                    </li>
+                    <li class="arrow">Frameworks
+                        <ul class="submenu">
+                            <li><a href="#">Django</a></li>
+                            <li><a href="#">Flask</a></li>
+                            <li><a href="#">Express.js</a></li>
+                        </ul>
+                    </li>
+                    <li class="arrow">Databases
+                        <ul class="submenu">
+                            <li><a href="#">PostgreSQL</a></li>
+                            <li><a href="#">MongoDB</a></li>
+                            <li><a href="#">MySQL</a></li>
+                        </ul>
+                    </li>
+                    <li class="arrow">DevOps
+                        <ul class="submenu">
+                            <li><a href="#">Docker</a></li>
+                            <li><a href="#">Kubernetes</a></li>
+                            <li><a href="#">CI/CD</a></li>
+                        </ul>
+                    </li>
+                    <li class="arrow">Other
+                        <ul class="submenu">
+                            <li><a href="#">General Discussion</a></li>
+                            <li><a href="#">Tips & Tricks</a></li>
+                            <li><a href="#">Resources</a></li>
+                        </ul>
+                    </li>
+                    
+                </ul>
+            </div>
+            <br>
+            <br>
+            <hr style="height: 2px; background-color: black; border: none; width: 500px;">
+            <br>
+            <label for="content">Content:</label><br>
+            <textarea id="content" name="content" rows="10" cols="30" required></textarea><br><br>
+            <input type="submit" id="submitButton" value="Submit">
+        </form>
+    </div>
+</body>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const menuItems = document.querySelectorAll('.dropdown-menu li a');
+        const categorySelected = new Set();
+        const categoryInput = document.getElementById('categoryInput');
+        const submitButton = document.getElementById('submitButton');
+        const loginForm = document.getElementById('postForm');
+        const buttonText = document.getElementById('CategoricalButton');
+        const imageInput = document.getElementById('image');
+        const imageSubmission = document.querySelector('.imageSubmission');
+        const imageLabel = document.getElementById('imageLabel');
+
+        imageSubmission.addEventListener('click', function(event) {
+            imageInput.click();
+        });
+
+        imageInput.addEventListener('change', function() {
+            if (imageInput.files.length > 0) {
+                const fileName = imageInput.files[0].name;
+                imageLabel.textContent = fileName;
+            } else {
+                imageLabel.textContent = '+';
+            }
+        });
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', function(event) {
+                event.preventDefault();
+                const category = this.textContent.trim();
+                
+                if (categorySelected.has(category)) {
+                    categorySelected.delete(category);
+                    this.style.fontWeight = 'normal';
+                    buttonText.textContent = 'Select Category';
+                } else {
+                    categorySelected.add(category);
+                    this.style.fontWeight = 'bold';
+                    buttonText.textContent = Array.from(categorySelected).join(', ');
+                }
+                categoryInput.value = Array.from(categorySelected).join(', ');
+            });
+        });
+
+        loginForm.addEventListener('submit', function(event) {
+            const categories = Array.from(categorySelected);
+
+            if (categories.length === 0) {
+                event.preventDefault();
+                alert('Please select at least one category.');
+                return;
+            } else {
+                categoryInput.value = categories.join(', ');
+            }
+        });
+    });
+
+</script>
+
+</html>

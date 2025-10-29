@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<meta charset="UTF-8">
+<title>Page Title</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="">
+<style>
+
+    #dateJoined, #lastActive {
+        font-size: 14px;
+        color: #555;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #6f636398;
+        margin: 0;
+        padding: 20px;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("{% static 'images/CodeRoots.png'%}");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.25;
+        z-index: -1;
+    }
+
+    #followers_count, #following_count {
+        font-size: 20px;
+        color: #333;
+    }
+
+    #likeCount, #commentCount, #posts_count {
+        font-size: 14px;
+        color: #000;
+        font-weight: bold;
+    }
+
+    #ProfileBanner {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        height: 350px;
+        width: 70%;
+        max-width: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px;
+        background-color: rgb(232, 217, 217);
+        border-radius: 5px;
+        border: solid rgb(1, 1, 1) 4px;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        #ProfileBanner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("{% static 'images/binarystructure.png'%}");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.1;
+        z-index: 0;
+    }
+
+    #ProfileContent {
+        position: relative;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        height: 350px;
+        width: 99%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px;
+        background-color: rgb(232, 217, 217);
+        border-radius: 5px;
+        border: solid rgb(1, 1, 1) 4px;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #ProfileContent::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("{% static 'images/binarystructure.png'%}");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.1;
+        z-index: 0;
+    }
+
+    #profileUpdate {
+    padding: 10px 20px;
+    display: flex;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    background: transparent;
+    border: 2px solid #333;
+    border-radius: 40px;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    align-items: center;
+    justify-content: center;
+    }
+    
+
+    #profileUpdate::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #333;
+    bottom: 0;
+    }
+
+    #profileUpdate:hover {
+    color: #fff;
+    background-color: #333;
+    background-size: 100% 100%;
+    background-image: url("{% static 'images/CodeRoots.png'%}");
+    transition: all 0.3s ease;
+    opacity: 0.8;
+    }
+
+    #followButton {
+        padding: 10px 20px;
+        font-size: 12px;
+        font-weight: bold;
+        color: #fff;
+        background-color: #1a73e8;
+        border: solid black 1px;
+        border-radius: 40px;
+        cursor: pointer;
+        position: absolute;
+        top: 100px;
+        left: 300px;
+        transition: all 0.3s ease;
+    }
+
+    #followButton:hover {
+        background-color: #155ec6;
+    }
+
+
+</style>
+<script>
+
+    function toggleFollow(username) {
+        fetch(`/follow/${username}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({})
+        })
+        .then(response => {
+            if (!response.ok) throw new Error("Network response was not ok.");
+            return response.json();
+        })
+        .then(data => {
+            const button = document.getElementById('followButton');
+            const followerCount = document.getElementById('followers_count');
+            const followingCount = document.getElementById('following_count');
+
+            if ('followed' in data) {
+                if (data.followed) {
+                    button.textContent = 'Unfollow';
+                } else {
+                    button.textContent = 'Follow';
+                }
+
+                if (followerCount && 'followers_count' in data) {
+                    followerCount.textContent = 'Followers: ' + data.followers_count;
+                }
+
+                if (followingCount && 'following_count' in data) {
+                    followingCount.textContent = 'Following: ' + data.following_count;
+                }
+            } else if ('error' in data) {
+                alert('Error: ' + data.error);
+            } else {
+                alert('Unexpected response.');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while trying to follow the user.');
+        });
+    }
+
+</script>
+<body style="z-index: -11111;">
+    {% load static %}
+    <div id="TopContent" style="display: flex;">
+        <div id="ProfileBanner">
+            <img id="pfp" src="{% if user.userprofile.pfp %}{{ user.userprofile.pfp.url }}{% else %}{% static 'images/house.png' %}{% endif %}" style="position: absolute; width: 250px; height: 250px; border-radius: 50%; border: solid black 5px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+            <a href="/" style="position: absolute; right: 10px;">🏠 Home</a>
+            <h1 id="title" style="position: absolute; left: 300px; ">
+                {{ user_profile.username }}
+                <p id="dateJoined" style="position: relative; top: 150px;">Joined: {{ user_profile.date_joined|date:"F j, Y, g:i A" }} </p>
+                <p id="lastActive" style="position: relative; top: 140px;">Last Login: {{ user_profile.last_login|date:"F j, Y, g:i A" }}</p>           
+            </h1>
+            <hr style="position: absolute; width: 65%; right: 35px; bottom: 80px;">
+            {% if user.username == user_profile.username %}
+                <p id="followers_count" style="position: absolute; top: 50px; left: 300px;">Followers: {{ user_profile.userprofile.followers.count }}</p>
+                <p id="following_count" style="position: absolute; top: 50px; left: 450px;">Following: {{ user_profile.userprofile.following.count }}</p>
+                <p id="posts_count" style="position: relative; top: 325px;"># of Posts: {{ user_profile.userprofile.post_count }}</p>
+                <p id="commentCount" style="position: relative; top: 205px;"> Comments: {{ user_profile.userprofile.comments.count }} </p>
+                <p id="likeCount" style="position: relative; top: 160px;"> Upvotes: {{ user_profile.userprofile.likes.count }} </p>
+                <hr id="verticalLine" style="position: absolute; top: 0; left: 280px; height: 95%; border-left: solid black 4px;">
+                <a href="{% url 'edit_profile' %}">
+                    <button id="profileUpdate" type="Button" style="top: 80px; left: 290px; position: relative; width: 150px; height: 30px;">Update Profile</button>
+                </a>
+                <p style="color: gray; position: relative; left: 300px; top: 55px; font-size: 0.8rem;">Your blog profile. Please follow guidelines and spare use of profanity, political issues, and hate.</p>
+            {% else %}
+                {% if user.is_authenticated and is_following %}
+                    <button id="followButton" onclick="toggleFollow('{{ user_profile.username }}')">Unfollow</button>
+                {% else %}
+                    <button id="followButton" onclick="toggleFollow('{{ user_profile.username }}')">Follow</button>
+                {% endif %}
+                <p id="followers_count" style="position: absolute; top: 50px; left: 450px;">Followers: {{ user_profile.userprofile.followers.count }}</p>
+                <p id="following_count" style="position: absolute; top: 50px; left: 300px;">Following: {{ user_profile.userprofile.following.count }}</p>
+                <p id="posts_count" style="position: relative; top: 325px;"># of Posts: {{ user_profile.userprofile.post_count }}</p>
+                <p id="commentCount" style="position: relative; top: 205px;"> Comments: {{ user_profile.userprofile.comments.count }} </p>
+                <p id="likeCount" style="position: relative; top: 137px;"> Upvotes: {{ user_profile.userprofile.likes.count }} </p>
+                <hr id="verticalLine" style="position: absolute; top: 0; left: 280px; height: 95%; border-left: solid black 4px;">
+                <p style="color: gray; position: relative; left: 300px; top: 68px; font-size: 0.8rem;">If this profile doesn't follow guidelines, create a report request: <a href="{% url 'report' username=user_profile.username %}">Report</a></p>
+            {% endif %}
+            <a style="color: rgb(107, 161, 255); position: relative; left: 850px; bottom: 1px; font-size: 0.8rem;" id="guidelines" href="{% url 'guidelines' %}">View Guidlines</a>
+            
+        </div>
+        <div id="blogLogo" style="position: relative; left: 1%;">
+            <img src="{% static 'images/anvil.png' %}" alt="Blog Logo" style="border: solid black 5px; height: 400px; width: 400px;">
+        </div>
+    </div>
+    <hr style="position: relative; width: 70%; right: 210px; bottom: 15px;">
+    <div id="ProfileContent" style="text-align: center; margin-bottom: 20px; display: flex;">
+        <p id="bio" style="max-width: 600px;">{{ user_profile.userprofile.bio|default:"Desc. space empty. " }}</p>
+        <hr id="verticalLine" style="position: relative; top: 0px; left: 00px; height: 95%; border-left: solid black 4px;">
+        <p id="AuthorsPosts" style="position: relative; font-size: 20px; left: 0px; font-weight: bold; color: #333; padding: 5px; margin-top: 10px;">{{ user_profile.username }}'s Posts: {{ posts|length }} posts</p>
+        <div id="userPosts" style="position: relative; top: 40px; right: 350px; width: 500px; max-height: 400px; overflow-y: auto; border-radius: 5px; padding: 10px;">
+            {% for post in posts %}
+                <div class="post">
+                    <a class="listRef" href="{% url 'embedDetails' author=post.author.username pk=post.pk %}">
+                        {{ post.title }}<br>
+                    </a>
+                </div>
+            {% empty %}
+                <p style="color: gray;">No posts available.</p>
+            {% endfor %}
+    </div>
+</body>
+</html>
+

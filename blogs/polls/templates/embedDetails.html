@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<meta charset="UTF-8">
+<title>Article</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="">
+<style>
+
+    body {
+        overflow-x: hidden;
+        background-color: rgb(255, 255, 255);
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("{% static 'images/binarystructure.png' %}");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.1;
+        z-index: -1;
+    }
+
+    #author {
+        position: relative;
+        font-size: 1rem;
+        color: rgb(0, 0, 0);
+        top: 65px;
+        left: 0px;
+    }
+
+    #title {
+        position: relative;
+        font-size: 3rem;
+        color: rgb(0, 0, 0);
+        left: 190px;
+    }
+
+    #creationdate {
+        position: relative;
+        font-size: 0.8rem;
+        color: rgb(0, 0, 0);
+        line-height: 20%;
+        left: 0px;
+        bottom: 5px;
+    }
+
+    #updatedate {
+        position: relative;
+        font-size: 0.8rem;
+        color: rgb(0, 0, 0);
+        line-height: 20%;
+        left: 0px;
+        bottom: 0px;
+    }
+
+    #line {
+        width: 100%;
+        height: 5px;
+        background-color: rgb(0, 0, 0);
+        margin: 20px 0;
+    }
+
+    #content {
+        font-size: 1.2rem;
+        color: rgb(0, 0, 0);
+        margin: 20px;
+    }
+
+    .container {
+        position: fixed;
+        margin: 0 auto;
+        width: 95%;
+        padding: 20px;
+        max-height: 400px;
+        overflow: auto;
+        border: solid black 2px;
+        background-color: rgb(242, 234, 234);
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .flexContainer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin: 20px;
+    }
+
+    .contentContainer {
+        position: relative;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        max-height: 350px;
+        width: 600px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px;
+        background-color: rgb(232, 217, 217);
+        border-radius: 5px;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    #titleCard1 {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 1.5rem;
+        color: rgb(225, 225, 225);
+        text-shadow:
+            -1px -1px 0 black,
+            1px -1px 0 black,
+            -1px  1px 0 black,
+            1px  1px 0 black;
+        top: 90px;
+    }
+
+    #titleCard2 {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 1.5rem;
+        color: rgb(225, 225, 225);
+        text-shadow:
+            -1px -1px 0 black,
+            1px -1px 0 black,
+            -1px  1px 0 black,
+            1px  1px 0 black;
+        top: 110px;
+        left: 20px;
+    }
+
+    #logo {
+        position: absolute;
+        max-width: 100%;
+        height: auto;
+        top:-10px;
+        
+    }
+
+    #line {
+        position: relative;
+        margin: auto;
+        width: 98%;
+        left: 0px;
+        top: 0px;
+    }
+    
+    #CommentCreationDate {
+        position: relative;
+        font-size: 0.8rem;
+        color: rgb(0, 0, 0);
+        left: 145px;
+    }
+
+    .replyContainer {
+        position: relative;
+        right: 200px;
+        max-height: 350px;
+        max-width: 550px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px;
+        background-color: rgb(232, 217, 217);
+        border-radius: 5px;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+
+    #blogComment {
+        height: 100px;
+        width: 200px;
+    }
+
+    .contentContainer {
+        position: relative;
+
+        border-radius: 5px;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+        border: solid black 2px;
+    }
+
+    .replyContainer {
+        right: 0px;
+        max-height: 350px;
+        max-width: 500px;
+        width: 400px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px;
+        background-color: rgb(232, 217, 217);
+        border-radius: 5px;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+        border: solid black 2px;
+    }
+
+    .commentContainer {
+        position: relative;
+        right: 0px;
+        max-height: 350px;
+        max-width: 550px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px;
+        background-color: rgb(232, 217, 217);
+        border-radius: 5px;
+        box-shadow: 0 6px 8px rgba(0, 0, 0, 0.1);
+        border: solid black 2px;
+    }
+
+    .LikeButton {
+        position: absolute;
+        height: 25px;
+        width: 25px;
+        top: -50px;
+        left: 450px;
+        background-color: #71c826;
+        border-radius: 50%;
+        display: inline-block;
+        border: solid black 1px;
+    }
+    
+    .DislikeButton {
+        position: absolute;
+        height: 25px;
+        width: 25px;
+        top: -50px;
+        left: 450px;
+        background-color: #ff0000;
+        border-radius: 50%;
+        display: inline-block;
+        border: solid black 1px;
+    }
+
+    .LikeButton:hover {
+        position: absolute;
+        height: 25px;
+        width: 25px;
+        top: -50px;
+        left: 450px;
+        background-color: #478412;
+        border-radius: 50%;
+        display: inline-block;
+        border: solid black 1px;
+    }
+    
+    .DislikeButton:hover {
+        position: absolute;
+        height: 25px;
+        width: 25px;
+        top: -50px;
+        left: 450px;
+        background-color: #bb2929;
+        border-radius: 50%;
+        display: inline-block;
+        border: solid black 1px;
+    }
+
+    #totalLikes {
+        position: absolute;
+        left: 5px;
+        bottom: -14px;
+        color: rgb(0, 0, 0);
+    }
+
+    #totalDislikes {
+        position: absolute;
+        left: 5px;
+        bottom: -14px;
+        color: rgb(0, 0, 0);
+    }
+
+    .CommentLikeButton {
+        position: absolute;
+        height: 25px;
+        left: 150px;
+        width: 25px;
+        bottom: 10px;
+        background-color: #71c826;
+        border-radius: 50%;
+        display: inline-block;
+        border: solid black 1px;
+    }
+    
+    .CommentDislikeButton {
+        position: absolute;
+        height: 25px;
+        width: 25px;
+        left: 210px;
+        bottom: 10px;
+        background-color: #ff0000;
+        border-radius: 50%;
+        display: inline-block;
+        border: solid black 1px;
+    }
+
+    .CommentLikeButton:hover {
+        position: absolute;
+        cursor: grabbing;
+        height: 25px;
+        width: 25px;
+        background-color: #4b9808;
+        border-radius: 50%;
+        display: inline-block;
+        border: solid black 1px;
+    }
+    
+    .CommentDislikeButton:hover {
+        position: absolute;
+        cursor: grabbing;
+        height: 25px;
+        width: 25px;
+        background-color: #8e1d1d;
+        border-radius: 50%;
+        display: inline-block;
+        border: solid black 1px;
+    }
+
+    .CommentTotalLikes {
+        position: relative;
+        left: 20px;
+        bottom: 20px;
+        color: rgb(0, 0, 0);
+    }
+
+    .CommentTotalDislikes {
+        position: relative;
+        left: 20px;
+        bottom: 20px;
+        color: rgb(0, 0, 0);
+    }
+
+    .deleteCommentButton {
+        position: absolute;
+        top: 5px;
+        right: 4px;
+        background-color: transparent;
+        border: none;
+        color: rgb(156, 156, 156);
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .deleteCommentButton:hover {
+        position: absolute;
+        top: 5px;
+        right: 4px;
+        background-color: transparent;
+        border: none;
+        color: rgb(105, 105, 105);
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+
+    .deletePostButton {
+        position: absolute;
+        top: 5px;
+        right: 4px;
+        background-color: transparent;
+        border: none;
+        color: rgb(156, 156, 156);
+        font-size: 40px;
+        cursor: pointer;
+    }
+
+
+    .editPostButton {
+        position: absolute;
+        top: 4px;
+        right: 5px;
+        background-color: transparent;
+        border: none;
+        color: rgb(71, 69, 69);
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+        .editImageButton {
+        position: absolute;
+        top: 4px;
+        right: 5px;
+        background-color: transparent;
+        border: none;
+        color: rgb(71, 69, 69);
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+    .editCommentButton {
+        position: absolute;
+        top: 4px;
+        right: 25px;
+        background-color: transparent;
+        border: none;
+        color: rgb(156, 156, 156);
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .editCommentButton:hover {
+        position: absolute;
+        background-color: transparent;
+        border: none;
+        color: rgb(105, 105, 105);
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+
+
+</style>
+<script>
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    const csrftoken = getCookie('csrftoken');
+    const postId = "{{ post.pk }}";
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const likeButtons = document.querySelectorAll('.LikeButton');
+        const dislikeButtons = document.querySelectorAll('.DislikeButton');
+
+        likeButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                const postId = button.getAttribute('data-post-id');
+                console.log('Liking post:', postId);
+                fetch(`/articles/${postId}/like/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                        'Content-Type': 'application/json'
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.total_likes !== undefined) {
+                        document.getElementById('totalLikes').textContent = data.total_likes;
+                        document.getElementById('totalDislikes').textContent = data.total_dislikes;
+                    }
+                });
+        });
+
+        dislikeButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                const postId = button.getAttribute('data-post-id');
+                console.log('disliking post:', postId);
+                fetch(`/articles/${postId}/dislike/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                        'Content-Type': 'application/json'
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.total_likes !== undefined) {
+                        document.getElementById('totalLikes').textContent = data.total_likes;
+                        document.getElementById('totalDislikes').textContent = data.total_dislikes;
+                        }
+                    });
+                });
+            });
+
+        });
+
+        const commentLikeButtons = document.querySelectorAll('.CommentLikeButton');
+        const commentDislikeButtons = document.querySelectorAll('.CommentDislikeButton');
+
+        commentLikeButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                const postId = button.getAttribute('data-post-id');
+                const commentId = button.getAttribute('data-comment-id');
+                console.log('Liking comment:', commentId);
+                fetch(`/articles/${postId}/like/${commentId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                        'Content-Type': 'application/json'
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.total_likes !== undefined) {
+                        document.getElementById(`CommentTotalLikes-${commentId}`).textContent = data.total_likes;
+                        document.getElementById(`CommentTotalDislikes-${commentId}`).textContent = data.total_dislikes;
+                    }
+                });
+            });
+        });
+
+        commentDislikeButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                const postId = button.getAttribute('data-post-id');
+                const commentId = button.getAttribute('data-comment-id');
+                console.log('Disliking comment:', commentId);
+                fetch(`/articles/${postId}/dislike/${commentId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                        'Content-Type': 'application/json'
+                    },
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    if (data.total_likes !== undefined) {
+                        document.getElementById(`CommentTotalLikes-${commentId}`).textContent = data.total_likes;
+                        document.getElementById(`CommentTotalDislikes-${commentId}`).textContent = data.total_dislikes;
+                    }
+                });
+            });
+        });
+
+    });
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const editButton = document.querySelector(".editPostButton");
+        const contentDiv = document.querySelector(".contentContainer");
+        const contentText = document.querySelector("#content");
+        const updatedate = document.querySelector("#updatedate");
+
+        editButton.addEventListener("click", function() {
+            const currentContent = contentText.textContent;
+            const currentUpdateDate = updatedate.textContent;
+            
+            contentDiv.innerHTML = `
+                <form method="POST" action="{% url 'edit_post' author=post.author.username pk=post.pk %}">
+                    {% csrf_token %}
+                    <textarea name="content" rows="4" cols="50">${currentContent}</textarea>
+                    <input type="submit" value="Save">
+                </form>
+            `;
+        });
+
+        const editCommentButton = document.querySelectorAll(".editCommentButton");
+        editCommentButton.forEach(button => {
+            button.addEventListener("click", function() {
+                const commentContainer = this.closest(".replyContainer");
+                const commentContent = commentContainer.querySelector("#CommentContent").textContent;
+                const commentForm = commentContainer.querySelector("#editCommentForm");
+                const deleteCommentButton = commentContainer.querySelector(".deleteCommentButton");
+
+                if (commentForm.style.display === "none" || !commentForm.style.display) {
+                    commentForm.style.display = "block";
+                    this.style.display = "none";
+                    deleteCommentButton.style.display = "none";
+                    commentForm.querySelector("textarea").value = commentContent;
+                } else {
+                    commentForm.style.display = "none";
+                }
+            });
+        });
+
+        const commentForms = document.querySelectorAll("#editCommentForm");
+        commentForms.forEach(form => {
+            form.addEventListener("submit", function(event) {
+                const commentContainer = this.closest(".replyContainer");
+                const EditedOrNot = commentContainer.querySelector("#editedOrNot");
+                EditedOrNot.style.display = "block";
+            });
+    });
+}); 
+</script>
+<body overflow="hidden">
+<div id="titleContainer">
+    {% if post.author == request.user %}
+        <form method="POST" action="{% url 'delete_post' post.pk %}" onsubmit="return confirm('Are you sure you want to delete this post?');">
+            {% csrf_token %}
+            <button type="submit" class="deletePostButton" style="z-index: 999;">&#x2716;</button>
+        </form>
+    {% endif %}
+    <img id="logo" src="{% static 'images/anvil.png'%}" alt="Anvil" width="150" height="150" style="border: solid black 2px;">
+    <hr id="verticalLine" style="position: absolute; left: 175px; top: -20px; height: 90%; width: 5px; background-color: black;">
+    <h1 id="title" style="overflow-wrap: break-word; word-wrap: break-word;">{{post.title}} <br> <small id="author">By: <a href="{% url 'profile' username=post.author.username %}">{{post.author}}</a> </small> <br> <p id="creationdate">Published on: {{post.created_at}}</p>
+        <p id="updatedate">Last updated on: {{post.updated_at}}</p>
+        <a style="position: relative; right: 180px; font-size: 20px;" id="homeButton" href="/">🏠 Home</a>
+
+    </h1>
+    <div id="anvil">
+        <small id="titleCard1">Backend</small>
+        <small id="titleCard2">Forums</small>
+    </div>
+</div>
+<hr id="line">
+<br>
+<div class="container">
+    <hr>
+    <div class="flexContainer">
+        <div class="contentContainer">
+            {% if post.author == request.user %}
+                <button type="submit" class="editPostButton">&#x270E;</button>
+            {% endif %}
+            <p id="content">{{post.content}}</p>
+            <hr id="bottomBar" style="position: absloute; height: 3px; background-color: rgb(0, 0, 0);">
+                <button class="LikeButton" data-post-id="{{ post.pk }}" style="position: relative; top: 10px; left: 450px;">
+                    <img src="{% static 'images/thumbsup.png' %}" style="position: relative; right: 3px; width: 20px; height: 20px;">
+                    <small style="position: relative; left: 20px; bottom: 20px;" id="totalLikes">{{ post.total_likes }}</small>
+                </button>
+                <button class="DislikeButton" data-post-id="{{ post.pk }}" style="position: relative; top: 10px; left: 500px;">
+                    <img src="{% static 'images/thumbsdown.png' %}" style="position: relative; right: 3px; bottom: -1px; width: 20px; height: 20px;">
+                    <small style="position: relative; left: 20px; bottom: 20px;" id="totalDislikes">{{ post.total_dislikes }}</small>
+                </button>
+                <div class="commentContainer">
+                    <form method="POST" action="{% url 'commentsCreate' post.pk %}">
+                        {% csrf_token %}
+                        <textarea id="blogComment" name="blogComment"></textarea>
+                        <input type="submit" value="Submit" style="position: relative;">
+                    </form>
+                </div>
+            {% if not post.comments.all %}
+                <hr style="height: 5px;"> 
+                <p id="content">No comments yet.</p>
+            {% else %}
+                {% for comment in post.comments.all %}
+                    <hr style="position: relative; height: 3px; background-color: rgb(0, 0, 0);"> 
+                    <div class="replyContainer">
+                        {% if comment.author == request.user %}
+                            <form method="POST" action="{% url 'delete_comment' post.pk comment.pk %}" onsubmit="return confirm('Are you sure you want to delete this comment?');">
+                                {% csrf_token %}
+                                <button type="submit" class="deleteCommentButton">&#x2716;</button>
+                            </form>
+                            <button type="submit" class="editCommentButton">&#x270E;</button>
+                            <form method="POST" action="{% url 'edit_comment' author=comment.author.username comment_pk=comment.pk %}" onsubmit="return confirm('Are you sure you want to edit this comment?');" id="editCommentForm" style="display: none;">
+                                {% csrf_token %}
+                                <textarea name="blogComment" rows="2" cols="50" style="width: 95%;">${commentText}</textarea>
+                                <button type="submit" class="submitCommentButton">&#x270E;</button>
+                            </form>
+                        {% endif %}
+                        <p id="CommentContent">{{comment.blogComment}}</p>
+                        <small id="CommentAuthor">Commented By: <a href="/{{ comment.author.username }}/profile/">{{ comment.author.username }}</a></small>
+                        {% if comment.pk in request.session.edited_comment_ids %}
+                            <small id="editedOrNot" style="position: absolute; right: 10px; bottom: 30px; font-size: 0.6rem; color: gray; display: block;">(Edited)</small>
+                        {% else %}
+                            <small id="editedOrNot" style="position: absolute; right: 10px; bottom: 30px; font-size: 0.6rem; color: gray; display: none;">(Edited)</small>
+                        {% endif %}
+                        <small id="CommentCreationDate">{{comment.created_at}}</small>
+                        <button class="CommentLikeButton" data-post-id="{{ post.pk }}" data-comment-id="{{ comment.pk }}">
+                            <img src="{% static 'images/thumbsup.png' %}" style="position: relative; right: 4px; width: 20px; height: 20px;">
+                            <small class="CommentTotalLikes" id="CommentTotalLikes-{{ comment.pk }}">{{ comment.total_likes }}</small>
+                        </button>
+                        <button class="CommentDislikeButton" data-post-id="{{ post.pk }}" data-comment-id="{{ comment.pk }}">
+                            <img src="{% static 'images/thumbsdown.png' %}" style="position: relative; right: 4px; width: 20px; height: 20px;">
+                            <small class="CommentTotalDislikes" id="CommentTotalDislikes-{{ comment.pk }}">{{ comment.total_dislikes }}</small>
+                        </button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <div class="postImage">
+            {% if post.image %}
+            <div style="position: relative; left: 20px; width: 100%; height: 350px; overflow: hidden; border-radius: 10px; box-shadow: 12px 12px 12px rgba(0,0,0,0.2); border: solid black 1px;">
+                <img src="{{ post.image.url }}" alt="Post Image" style="width: 100%; height: 100%; object-fit: cover; display: block;"></img>  
+            {% else %}
+                <p>No image available for this post.</p>
+            {% endif %}
+        </div>
+    </div>
+<hr>
+</div>
+</body>
+</html>
